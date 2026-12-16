@@ -1,0 +1,642 @@
+{
+  "defaultModelId": "whisper-small-multilingual",
+  "languages": [
+    {
+      "id": "auto",
+      "label": "Автоматично",
+      "pipelineValue": null
+    },
+    {
+      "id": "en",
+      "label": "English (en)",
+      "pipelineValue": "english"
+    },
+    {
+      "id": "zh",
+      "label": "Chinese (zh)",
+      "pipelineValue": "chinese"
+    },
+    {
+      "id": "de",
+      "label": "German (de)",
+      "pipelineValue": "german"
+    },
+    {
+      "id": "es",
+      "label": "Spanish (es)",
+      "pipelineValue": "spanish"
+    },
+    {
+      "id": "ru",
+      "label": "Russian (ru)",
+      "pipelineValue": "russian"
+    },
+    {
+      "id": "ko",
+      "label": "Korean (ko)",
+      "pipelineValue": "korean"
+    },
+    {
+      "id": "fr",
+      "label": "French (fr)",
+      "pipelineValue": "french"
+    },
+    {
+      "id": "ja",
+      "label": "Japanese (ja)",
+      "pipelineValue": "japanese"
+    },
+    {
+      "id": "pt",
+      "label": "Portuguese (pt)",
+      "pipelineValue": "portuguese"
+    },
+    {
+      "id": "tr",
+      "label": "Turkish (tr)",
+      "pipelineValue": "turkish"
+    },
+    {
+      "id": "pl",
+      "label": "Polish (pl)",
+      "pipelineValue": "polish"
+    },
+    {
+      "id": "ca",
+      "label": "Catalan (ca)",
+      "pipelineValue": "catalan"
+    },
+    {
+      "id": "nl",
+      "label": "Dutch (nl)",
+      "pipelineValue": "dutch"
+    },
+    {
+      "id": "ar",
+      "label": "Arabic (ar)",
+      "pipelineValue": "arabic"
+    },
+    {
+      "id": "sv",
+      "label": "Swedish (sv)",
+      "pipelineValue": "swedish"
+    },
+    {
+      "id": "it",
+      "label": "Italian (it)",
+      "pipelineValue": "italian"
+    },
+    {
+      "id": "id",
+      "label": "Indonesian (id)",
+      "pipelineValue": "indonesian"
+    },
+    {
+      "id": "hi",
+      "label": "Hindi (hi)",
+      "pipelineValue": "hindi"
+    },
+    {
+      "id": "fi",
+      "label": "Finnish (fi)",
+      "pipelineValue": "finnish"
+    },
+    {
+      "id": "vi",
+      "label": "Vietnamese (vi)",
+      "pipelineValue": "vietnamese"
+    },
+    {
+      "id": "he",
+      "label": "Hebrew (he)",
+      "pipelineValue": "hebrew"
+    },
+    {
+      "id": "uk",
+      "label": "Ukrainian (uk)",
+      "pipelineValue": "ukrainian"
+    },
+    {
+      "id": "el",
+      "label": "Greek (el)",
+      "pipelineValue": "greek"
+    },
+    {
+      "id": "ms",
+      "label": "Malay (ms)",
+      "pipelineValue": "malay"
+    },
+    {
+      "id": "cs",
+      "label": "Czech (cs)",
+      "pipelineValue": "czech"
+    },
+    {
+      "id": "ro",
+      "label": "Romanian (ro)",
+      "pipelineValue": "romanian"
+    },
+    {
+      "id": "da",
+      "label": "Danish (da)",
+      "pipelineValue": "danish"
+    },
+    {
+      "id": "hu",
+      "label": "Hungarian (hu)",
+      "pipelineValue": "hungarian"
+    },
+    {
+      "id": "ta",
+      "label": "Tamil (ta)",
+      "pipelineValue": "tamil"
+    },
+    {
+      "id": "no",
+      "label": "Norwegian (no)",
+      "pipelineValue": "norwegian"
+    },
+    {
+      "id": "th",
+      "label": "Thai (th)",
+      "pipelineValue": "thai"
+    },
+    {
+      "id": "ur",
+      "label": "Urdu (ur)",
+      "pipelineValue": "urdu"
+    },
+    {
+      "id": "hr",
+      "label": "Croatian (hr)",
+      "pipelineValue": "croatian"
+    },
+    {
+      "id": "bg",
+      "label": "Bulgarian (bg)",
+      "pipelineValue": "bulgarian"
+    },
+    {
+      "id": "lt",
+      "label": "Lithuanian (lt)",
+      "pipelineValue": "lithuanian"
+    },
+    {
+      "id": "la",
+      "label": "Latin (la)",
+      "pipelineValue": "latin"
+    },
+    {
+      "id": "mi",
+      "label": "Maori (mi)",
+      "pipelineValue": "maori"
+    },
+    {
+      "id": "ml",
+      "label": "Malayalam (ml)",
+      "pipelineValue": "malayalam"
+    },
+    {
+      "id": "cy",
+      "label": "Welsh (cy)",
+      "pipelineValue": "welsh"
+    },
+    {
+      "id": "sk",
+      "label": "Slovak (sk)",
+      "pipelineValue": "slovak"
+    },
+    {
+      "id": "te",
+      "label": "Telugu (te)",
+      "pipelineValue": "telugu"
+    },
+    {
+      "id": "fa",
+      "label": "Persian (fa)",
+      "pipelineValue": "persian"
+    },
+    {
+      "id": "lv",
+      "label": "Latvian (lv)",
+      "pipelineValue": "latvian"
+    },
+    {
+      "id": "bn",
+      "label": "Bengali (bn)",
+      "pipelineValue": "bengali"
+    },
+    {
+      "id": "sr",
+      "label": "Serbian (sr)",
+      "pipelineValue": "serbian"
+    },
+    {
+      "id": "az",
+      "label": "Azerbaijani (az)",
+      "pipelineValue": "azerbaijani"
+    },
+    {
+      "id": "sl",
+      "label": "Slovenian (sl)",
+      "pipelineValue": "slovenian"
+    },
+    {
+      "id": "kn",
+      "label": "Kannada (kn)",
+      "pipelineValue": "kannada"
+    },
+    {
+      "id": "et",
+      "label": "Estonian (et)",
+      "pipelineValue": "estonian"
+    },
+    {
+      "id": "mk",
+      "label": "Macedonian (mk)",
+      "pipelineValue": "macedonian"
+    },
+    {
+      "id": "br",
+      "label": "Breton (br)",
+      "pipelineValue": "breton"
+    },
+    {
+      "id": "eu",
+      "label": "Basque (eu)",
+      "pipelineValue": "basque"
+    },
+    {
+      "id": "is",
+      "label": "Icelandic (is)",
+      "pipelineValue": "icelandic"
+    },
+    {
+      "id": "hy",
+      "label": "Armenian (hy)",
+      "pipelineValue": "armenian"
+    },
+    {
+      "id": "ne",
+      "label": "Nepali (ne)",
+      "pipelineValue": "nepali"
+    },
+    {
+      "id": "mn",
+      "label": "Mongolian (mn)",
+      "pipelineValue": "mongolian"
+    },
+    {
+      "id": "bs",
+      "label": "Bosnian (bs)",
+      "pipelineValue": "bosnian"
+    },
+    {
+      "id": "kk",
+      "label": "Kazakh (kk)",
+      "pipelineValue": "kazakh"
+    },
+    {
+      "id": "sq",
+      "label": "Albanian (sq)",
+      "pipelineValue": "albanian"
+    },
+    {
+      "id": "sw",
+      "label": "Swahili (sw)",
+      "pipelineValue": "swahili"
+    },
+    {
+      "id": "gl",
+      "label": "Galician (gl)",
+      "pipelineValue": "galician"
+    },
+    {
+      "id": "mr",
+      "label": "Marathi (mr)",
+      "pipelineValue": "marathi"
+    },
+    {
+      "id": "pa",
+      "label": "Punjabi (pa)",
+      "pipelineValue": "punjabi"
+    },
+    {
+      "id": "si",
+      "label": "Sinhala (si)",
+      "pipelineValue": "sinhala"
+    },
+    {
+      "id": "km",
+      "label": "Khmer (km)",
+      "pipelineValue": "khmer"
+    },
+    {
+      "id": "sn",
+      "label": "Shona (sn)",
+      "pipelineValue": "shona"
+    },
+    {
+      "id": "yo",
+      "label": "Yoruba (yo)",
+      "pipelineValue": "yoruba"
+    },
+    {
+      "id": "so",
+      "label": "Somali (so)",
+      "pipelineValue": "somali"
+    },
+    {
+      "id": "af",
+      "label": "Afrikaans (af)",
+      "pipelineValue": "afrikaans"
+    },
+    {
+      "id": "oc",
+      "label": "Occitan (oc)",
+      "pipelineValue": "occitan"
+    },
+    {
+      "id": "ka",
+      "label": "Georgian (ka)",
+      "pipelineValue": "georgian"
+    },
+    {
+      "id": "be",
+      "label": "Belarusian (be)",
+      "pipelineValue": "belarusian"
+    },
+    {
+      "id": "tg",
+      "label": "Tajik (tg)",
+      "pipelineValue": "tajik"
+    },
+    {
+      "id": "sd",
+      "label": "Sindhi (sd)",
+      "pipelineValue": "sindhi"
+    },
+    {
+      "id": "gu",
+      "label": "Gujarati (gu)",
+      "pipelineValue": "gujarati"
+    },
+    {
+      "id": "am",
+      "label": "Amharic (am)",
+      "pipelineValue": "amharic"
+    },
+    {
+      "id": "yi",
+      "label": "Yiddish (yi)",
+      "pipelineValue": "yiddish"
+    },
+    {
+      "id": "lo",
+      "label": "Lao (lo)",
+      "pipelineValue": "lao"
+    },
+    {
+      "id": "uz",
+      "label": "Uzbek (uz)",
+      "pipelineValue": "uzbek"
+    },
+    {
+      "id": "fo",
+      "label": "Faroese (fo)",
+      "pipelineValue": "faroese"
+    },
+    {
+      "id": "ht",
+      "label": "Haitian Creole (ht)",
+      "pipelineValue": "haitian creole"
+    },
+    {
+      "id": "ps",
+      "label": "Pashto (ps)",
+      "pipelineValue": "pashto"
+    },
+    {
+      "id": "tk",
+      "label": "Turkmen (tk)",
+      "pipelineValue": "turkmen"
+    },
+    {
+      "id": "nn",
+      "label": "Nynorsk (nn)",
+      "pipelineValue": "nynorsk"
+    },
+    {
+      "id": "mt",
+      "label": "Maltese (mt)",
+      "pipelineValue": "maltese"
+    },
+    {
+      "id": "sa",
+      "label": "Sanskrit (sa)",
+      "pipelineValue": "sanskrit"
+    },
+    {
+      "id": "lb",
+      "label": "Luxembourgish (lb)",
+      "pipelineValue": "luxembourgish"
+    },
+    {
+      "id": "my",
+      "label": "Myanmar (my)",
+      "pipelineValue": "myanmar"
+    },
+    {
+      "id": "bo",
+      "label": "Tibetan (bo)",
+      "pipelineValue": "tibetan"
+    },
+    {
+      "id": "tl",
+      "label": "Tagalog (tl)",
+      "pipelineValue": "tagalog"
+    },
+    {
+      "id": "mg",
+      "label": "Malagasy (mg)",
+      "pipelineValue": "malagasy"
+    },
+    {
+      "id": "as",
+      "label": "Assamese (as)",
+      "pipelineValue": "assamese"
+    },
+    {
+      "id": "tt",
+      "label": "Tatar (tt)",
+      "pipelineValue": "tatar"
+    },
+    {
+      "id": "haw",
+      "label": "Hawaiian (haw)",
+      "pipelineValue": "hawaiian"
+    },
+    {
+      "id": "ln",
+      "label": "Lingala (ln)",
+      "pipelineValue": "lingala"
+    },
+    {
+      "id": "ha",
+      "label": "Hausa (ha)",
+      "pipelineValue": "hausa"
+    },
+    {
+      "id": "ba",
+      "label": "Bashkir (ba)",
+      "pipelineValue": "bashkir"
+    },
+    {
+      "id": "jw",
+      "label": "Javanese (jw)",
+      "pipelineValue": "javanese"
+    },
+    {
+      "id": "su",
+      "label": "Sundanese (su)",
+      "pipelineValue": "sundanese"
+    }
+  ],
+  "models": [
+    {
+      "id": "whisper-tiny-multilingual",
+      "label": "Tiny · 39M · базова якість",
+      "repository": "onnx-community/whisper-tiny",
+      "recommendedDevice": "mobile",
+      "wasmDtype": "q8",
+      "webgpuDtype": {
+        "encoder_model": "fp32",
+        "decoder_model_merged": "q4"
+      },
+      "webgpuFp16Dtype": {
+        "encoder_model": "fp16",
+        "decoder_model_merged": "fp16"
+      },
+      "sourceUrl": "https://huggingface.co/onnx-community/whisper-tiny"
+    },
+    {
+      "id": "whisper-base-multilingual",
+      "label": "Base · 74M · телефон",
+      "repository": "onnx-community/whisper-base",
+      "recommendedDevice": "mobile",
+      "wasmDtype": "q8",
+      "webgpuDtype": {
+        "encoder_model": "fp32",
+        "decoder_model_merged": "q4"
+      },
+      "webgpuFp16Dtype": {
+        "encoder_model": "fp16",
+        "decoder_model_merged": "fp16"
+      },
+      "sourceUrl": "https://huggingface.co/onnx-community/whisper-base"
+    },
+    {
+      "id": "whisper-small-multilingual",
+      "label": "Small · 244M · телефон і ПК",
+      "repository": "onnx-community/whisper-small",
+      "recommendedDevice": "mobile",
+      "wasmDtype": "q8",
+      "webgpuDtype": {
+        "encoder_model": "fp32",
+        "decoder_model_merged": "q4"
+      },
+      "webgpuFp16Dtype": {
+        "encoder_model": "fp16",
+        "decoder_model_merged": "q4"
+      },
+      "splitMobileProfile": {
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "executionProvider": "webgpu",
+        "encoderExecutionProvider": "webgpu",
+        "decoderExecutionProvider": "wasm",
+        "maxBatchSegments": 1,
+        "encoderArtifact": "onnx/encoder_model_fp16.onnx",
+        "encoderDtype": "fp16",
+        "encoderBytes": 176607756,
+        "decoderArtifact": "onnx/decoder_model_merged_quantized.onnx",
+        "decoderDtype": "q8",
+        "decoderBytes": 156750845,
+        "maxSingleArtifactBytes": 524288000,
+        "numMelBins": 80,
+        "hiddenSize": 768,
+        "maxSourcePositions": 1500
+      },
+      "sourceUrl": "https://huggingface.co/onnx-community/whisper-small"
+    },
+    {
+      "id": "whisper-medium-multilingual",
+      "label": "Medium · 769M · ПК",
+      "repository": "onnx-community/whisper-medium-ONNX",
+      "recommendedDevice": "desktop",
+      "wasmDtype": "q8",
+      "webgpuDtype": {
+        "encoder_model": "fp32",
+        "decoder_model_merged": "q4"
+      },
+      "webgpuFp16Dtype": {
+        "encoder_model": "fp16",
+        "decoder_model_merged": "q4"
+      },
+      "sourceUrl": "https://huggingface.co/onnx-community/whisper-medium-ONNX"
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "label": "Large-v3 Turbo · 809M · MWEX / ONNX",
+      "repository": "onnx-community/whisper-large-v3-turbo",
+      "recommendedDevice": "mobile",
+      "wasmDtype": "q8",
+      "webgpuDtype": {
+        "encoder_model": "fp16",
+        "decoder_model_merged": "q4"
+      },
+      "sourceUrl": "https://huggingface.co/onnx-community/whisper-large-v3-turbo",
+      "wgpuProfile": {
+        "platforms": [
+          "ios",
+          "android",
+          "desktop"
+        ],
+        "modelId": "whisper-large-v3-turbo",
+        "baseUrl": "https://huggingface.co/bohdanvovkotrub/whisper-large-v3-turbo-mwex-q8/resolve/main",
+        "encoderBytes": 669450240,
+        "staticBytes": 198180864
+      }
+    },
+    {
+      "id": "whisper-large-v3-turbo-uk",
+      "label": "Large-v3 Turbo UK · 809M · ПК · українська",
+      "repository": "subtitleking/ihnatov-whisper-turbo-uk-onnx",
+      "recommendedDevice": "desktop",
+      "wasmDtype": {
+        "encoder_model": "fp16",
+        "decoder_model_merged": "q4"
+      },
+      "webgpuDtype": {
+        "encoder_model": "fp16",
+        "decoder_model_merged": "q4"
+      },
+      "sourceUrl": "https://huggingface.co/subtitleking/ihnatov-whisper-turbo-uk-onnx"
+    },
+    {
+      "id": "whisper-large-v3",
+      "label": "Large-v3 · 1.55B · ПК",
+      "repository": "onnx-community/whisper-large-v3-ONNX",
+      "recommendedDevice": "desktop",
+      "wasmDtype": "q8",
+      "webgpuDtype": {
+        "encoder_model": "fp16",
+        "decoder_model_merged": "q4"
+      },
+      "sourceUrl": "https://huggingface.co/onnx-community/whisper-large-v3-ONNX"
+    }
+  ],
+  "sourceBaseUrl": "https://huggingface.co"
+}

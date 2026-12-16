@@ -1,0 +1,29 @@
+{
+  "appName": "BoScriber",
+  "defaultLanguage": "auto",
+  "defaultDevicePreference": "auto",
+  "defaultLiveVadPreference": "auto",
+  "chunkDurationSeconds": 30,
+  "chunkStrideSeconds": 5,
+  "minSpeechChunkSeconds": 15,
+  "audioSampleRate": 16000,
+  "debugLogging": true,
+  "microphone": {
+    "liveMaxUtteranceSeconds": 25,
+    "liveInterimIntervalMs": 1500,
+    "liveInterimMinSeconds": 1.2,
+    "vadRedemptionMs": 700,
+    "vadMinSpeechMs": 300,
+    "vadPreSpeechPadMs": 250,
+    "maxRecordingSeconds": 1800,
+    "energyVad": {
+      "minRmsThreshold": 0.015,
+      "noiseMultiplier": 2.2,
+      "adaptationRate": 0.05,
+      "minZcr": 0.02,
+      "maxZcr": 0.45,
+      "speechAttackFrames": 2
+    }
+  },
+  "modelCatalogUrl": "/config/models.json"
+}

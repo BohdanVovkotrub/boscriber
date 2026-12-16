@@ -1,0 +1,21 @@
+{
+  "host": "0.0.0.0",
+  "port": 8443,
+  "previewPort": 4173,
+  "tls": {
+    "keyPath": "SSL/server.key",
+    "certPath": "SSL/server.crt",
+    "caCertPath": "SSL/rootCA.crt",
+    "exposeCaCert": false
+  },
+  "debugLogs": {
+    "enabled": false,
+    "dir": "logs",
+    "maxBytes": 262144
+  },
+  "wgpuModels": {
+    "enabled": true,
+    "dir": "temp/wgpu-models",
+    "route": "/wgpu-models"
+  }
+}
