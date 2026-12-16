@@ -54,6 +54,7 @@ import {
   type OfflineServiceWorkerStatus,
   type StorageSummary,
 } from '../features/offline/offlineStorage.js';
+import { resolveAppPath } from '../features/offline/appPaths.js';
 import { decodeAndResampleAudio, readAudioDuration } from '../features/transcription/audio';
 import {
   isSupportedMediaFile,
@@ -494,7 +495,10 @@ export function useWhisperController(): WhisperViewModel {
 
     async function loadConfiguration() {
       try {
-        const configResponse = await fetch('/config/app.config.json', { cache: 'no-cache' });
+        const configResponse = await fetch(
+          resolveAppPath('/config/app.config.json', import.meta.env.BASE_URL),
+          { cache: 'no-cache' },
+        );
         if (!configResponse.ok) {
           throw new Error(`Не вдалося завантажити налаштування застосунку (${configResponse.status}).`);
         }
@@ -503,7 +507,9 @@ export function useWhisperController(): WhisperViewModel {
           configResponse.json() as Promise<AppConfig>,
           detectDeviceProfile(),
         ]);
-        const modelCatalog = await loadModelCatalog(config.modelCatalogUrl);
+        const modelCatalog = await loadModelCatalog(
+          resolveAppPath(config.modelCatalogUrl, import.meta.env.BASE_URL),
+        );
         const pendingDownload = consumePendingModelDownload();
         let recoveredDeletedEntries = 0;
         const recoveredLabels: string[] = [];
@@ -660,7 +666,9 @@ export function useWhisperController(): WhisperViewModel {
 
     async function initOfflineSupport() {
       const [swResult, summary] = await Promise.all([
-        registerOfflineServiceWorker(),
+        registerOfflineServiceWorker({
+          scriptUrl: resolveAppPath('/sw.js', import.meta.env.BASE_URL),
+        }),
         getStorageSummary(),
       ]);
       if (!isMounted) return;
@@ -670,7 +678,10 @@ export function useWhisperController(): WhisperViewModel {
 
       if (swResult.status !== 'ready') {
         try {
-          const certCheck = await fetch('/certs/rootCA.crt', { method: 'HEAD', cache: 'no-store' });
+          const certCheck = await fetch(
+            resolveAppPath('/certs/rootCA.crt', import.meta.env.BASE_URL),
+            { method: 'HEAD', cache: 'no-store' },
+          );
           if (isMounted) setCaCertAvailable(certCheck.ok);
         } catch {
           if (isMounted) setCaCertAvailable(false);

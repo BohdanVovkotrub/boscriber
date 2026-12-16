@@ -6,6 +6,8 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+const viteBasePath = process.env.VITE_BASE_PATH || '/';
+const basePathPrefix = viteBasePath === '/' ? '' : viteBasePath.replace(/\/+$/, '');
 const serverConfig = JSON.parse(
   readFileSync(resolve(projectRoot, 'config/server.config.json'), 'utf8'),
 );
@@ -68,16 +70,22 @@ function collectFilesRecursively(directory: string): string[] {
 
 function generateOfflineManifest() {
   const distDirectory = resolve(projectRoot, 'dist');
-  const excludedFiles = new Set(['/sw.js', '/offline-manifest.json']);
+  const excludedFiles = new Set([
+    `${basePathPrefix}/sw.js`,
+    `${basePathPrefix}/offline-manifest.json`,
+  ]);
   // Keep optional ORT WASM variants on-demand (cached by sw.js on first fetch) to avoid bloating initial shell precache.
-  const onDemandOnlyPattern = /^\/vendor\/vad\/ort-wasm-simd-threaded\.(asyncify|jsep|jspi)\.(wasm|mjs)$/;
+  const escapedBasePathPrefix = basePathPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const onDemandOnlyPattern = new RegExp(
+    `^${escapedBasePathPrefix}/vendor/vad/ort-wasm-simd-threaded\\.(asyncify|jsep|jspi)\\.(wasm|mjs)$`,
+  );
   return {
     name: 'generate-offline-manifest',
     closeBundle() {
       if (!existsSync(distDirectory)) return;
       const files = collectFilesRecursively(distDirectory)
         .map((fullPath) => {
-          const urlPath = '/' + relative(distDirectory, fullPath).replace(/\\/g, '/');
+          const urlPath = `${basePathPrefix}/${relative(distDirectory, fullPath).replace(/\\/g, '/')}`;
           return { fullPath, urlPath };
         })
         .filter(({ urlPath }) => !excludedFiles.has(urlPath) && !onDemandOnlyPattern.test(urlPath))
@@ -90,7 +98,7 @@ function generateOfflineManifest() {
       }
 
       const version = hash.digest('hex').slice(0, 12);
-      const assets = ['/', ...files.map((file) => file.urlPath)];
+      const assets = [`${basePathPrefix}/`, ...files.map((file) => file.urlPath)];
       const manifest = {
         version,
         assets,
@@ -114,6 +122,7 @@ function generateOfflineManifest() {
 }
 
 export default defineConfig({
+  base: viteBasePath,
   plugins: [react(), copyVadRuntimeAssets(), generateOfflineManifest()],
   server: {
     host: serverConfig.host,

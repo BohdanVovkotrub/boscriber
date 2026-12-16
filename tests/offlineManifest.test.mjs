@@ -11,28 +11,31 @@ test('production build emits sw.js and offline-manifest.json with app shell and 
 
   const manifest = JSON.parse(readFileSync(manifestUrl, 'utf8'));
   const swSource = readFileSync(swUrl, 'utf8');
+  const configuredBasePath = process.env.VITE_BASE_PATH || '/';
+  const basePrefix = configuredBasePath === '/' ? '' : configuredBasePath.replace(/\/+$/, '');
+  const appPath = (path) => `${basePrefix}${path}`;
   assert.match(manifest.version, /^[a-f0-9]{12}$/);
   assert.equal(swSource.includes('__SW_BUILD_VERSION__'), false, 'dist/sw.js should have build version stamped');
   assert.equal(swSource.includes(manifest.version), true, 'dist/sw.js should embed the manifest version so browsers detect updates');
   assert.ok(Array.isArray(manifest.assets));
 
   for (const requiredAsset of [
-    '/',
-    '/index.html',
-    '/manifest.webmanifest',
-    '/config/app.config.json',
-    '/config/models.json',
-    '/vendor/vad/silero_vad_legacy.onnx',
-    '/vendor/vad/vad.worklet.bundle.min.js',
-    '/vendor/vad/ort-wasm-simd-threaded.wasm',
+    appPath('/'),
+    appPath('/index.html'),
+    appPath('/manifest.webmanifest'),
+    appPath('/config/app.config.json'),
+    appPath('/config/models.json'),
+    appPath('/vendor/vad/silero_vad_legacy.onnx'),
+    appPath('/vendor/vad/vad.worklet.bundle.min.js'),
+    appPath('/vendor/vad/ort-wasm-simd-threaded.wasm'),
   ]) {
     assert.ok(manifest.assets.includes(requiredAsset), `offline manifest should include ${requiredAsset}`);
   }
 
   for (const onDemandOnlyAsset of [
-    '/vendor/vad/ort-wasm-simd-threaded.jsep.wasm',
-    '/vendor/vad/ort-wasm-simd-threaded.jspi.wasm',
-    '/vendor/vad/ort-wasm-simd-threaded.asyncify.wasm',
+    appPath('/vendor/vad/ort-wasm-simd-threaded.jsep.wasm'),
+    appPath('/vendor/vad/ort-wasm-simd-threaded.jspi.wasm'),
+    appPath('/vendor/vad/ort-wasm-simd-threaded.asyncify.wasm'),
   ]) {
     assert.equal(
       manifest.assets.includes(onDemandOnlyAsset),
@@ -41,8 +44,29 @@ test('production build emits sw.js and offline-manifest.json with app shell and 
     );
   }
 
-  assert.equal(manifest.assets.includes('/sw.js'), false, 'sw.js must not precache itself');
-  assert.equal(manifest.assets.includes('/offline-manifest.json'), false, 'offline-manifest.json must not precache itself');
-  assert.ok(manifest.assets.some((asset) => /^\/assets\/index-.*\.js$/.test(asset)));
-  assert.ok(manifest.assets.some((asset) => /^\/assets\/asr\.worker-.*\.js$/.test(asset)));
+  assert.equal(manifest.assets.includes(appPath('/sw.js')), false, 'sw.js must not precache itself');
+  assert.equal(
+    manifest.assets.includes(appPath('/offline-manifest.json')),
+    false,
+    'offline-manifest.json must not precache itself',
+  );
+  const escapedPrefix = basePrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  assert.ok(manifest.assets.some((asset) => new RegExp(`^${escapedPrefix}/assets/index-.*\\.js$`).test(asset)));
+  assert.ok(manifest.assets.some((asset) => new RegExp(`^${escapedPrefix}/assets/asr\\.worker-.*\\.js$`).test(asset)));
+
+  for (const workerName of ['vad.worker', 'whisperEncoder.worker', 'whisperDecoder.worker']) {
+    const workerAsset = manifest.assets.find((asset) =>
+      new RegExp(`^${escapedPrefix}/assets/${workerName}-.*\\.js$`).test(asset),
+    );
+    assert.ok(workerAsset, `offline manifest should include ${workerName}`);
+    const appAssetPrefix = `${basePrefix}/`;
+    const workerSource = readFileSync(
+      new URL(`../dist/${workerAsset.slice(appAssetPrefix.length)}`, import.meta.url),
+      'utf8',
+    );
+    assert.ok(
+      workerSource.includes(appPath('/vendor/vad/')),
+      `${workerName} should use the configured base path for local runtime assets`,
+    );
+  }
 });

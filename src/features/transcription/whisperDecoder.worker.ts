@@ -23,7 +23,7 @@ env.allowRemoteModels = true;
 env.useBrowserCache = true;
 env.useWasmCache = true;
 
-ort.env.wasm.wasmPaths = '/vendor/vad/';
+ort.env.wasm.wasmPaths = `${import.meta.env.BASE_URL}vendor/vad/`;
 ort.env.wasm.numThreads = 1;
 
 export type WhisperDecoderWorkerRequest =

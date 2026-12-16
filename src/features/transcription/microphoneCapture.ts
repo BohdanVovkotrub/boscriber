@@ -47,7 +47,7 @@ export interface LiveUtterancePayload {
 }
 
 const WORKLET_FRAME_SAMPLES = 1536;
-const VAD_ASSET_BASE_PATH = '/vendor/vad/';
+const VAD_ASSET_BASE_PATH = `${import.meta.env.BASE_URL}vendor/vad/`;
 
 function assertMicrophoneSupport() {
   const secure = typeof window !== 'undefined' ? window.isSecureContext : false;

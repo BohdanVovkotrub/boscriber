@@ -26,15 +26,16 @@ type WorkerScope = {
 };
 
 const workerSelf = self as unknown as WorkerScope;
+const vadAssetBasePath = `${import.meta.env.BASE_URL}vendor/vad/`;
 
 workerSelf.onmessage = async (event: MessageEvent<VadWorkerRequest>) => {
   const { samples, sampleRate } = event.data;
 
   try {
     const vad = await NonRealTimeVAD.new({
-      modelURL: '/vendor/vad/silero_vad_legacy.onnx',
+      modelURL: `${vadAssetBasePath}silero_vad_legacy.onnx`,
       ortConfig: (ort) => {
-        ort.env.wasm.wasmPaths = '/vendor/vad/';
+        ort.env.wasm.wasmPaths = vadAssetBasePath;
         ort.env.wasm.numThreads = 1;
       },
     });

@@ -2,6 +2,8 @@
 
 BoScriber is a browser-based speech-to-text app for audio files, video files, and microphone recordings. Transcription runs on your device using Whisper models and [MWEX (Mobile Whisper EXecution)](https://github.com/BohdanVovkotrub/mwex), a WebGPU/WGSL inference engine.
 
+**Live demo:** [bohdanvovkotrub.github.io/boscriber](https://bohdanvovkotrub.github.io/boscriber/)
+
 ## Features
 
 - Transcribe audio and video files, or dictate from a microphone.
@@ -15,6 +17,8 @@ BoScriber is a browser-based speech-to-text app for audio files, video files, an
 With local Whisper or MWEX inference, your recordings are processed in the browser and are not uploaded to BoScriber. An internet connection is required to download a model the first time. After the app and model are cached, they may work offline if the browser retains the required data.
 
 The optional Apple system speech recognition service may send audio to Apple and is subject to Apple's terms. This is separate from local Whisper and MWEX inference.
+
+The GitHub Pages demo is static hosting. Its transcription features run in the browser, while local-network certificate downloads and debug-log uploads require running BoScriber with its optional local server.
 
 ## Run BoScriber
 

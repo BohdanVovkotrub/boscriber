@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { LiveVadPreference } from '../../../features/device/deviceProfile.js';
+import { resolveAppPath } from '../../../features/offline/appPaths.js';
 import {
   APPLE_SYSTEM_MODEL_ID,
   APPLE_SYSTEM_MODEL_LABEL,
@@ -1765,7 +1766,10 @@ export function PorcelainWorkspace({ vm }: PorcelainWorkspaceProps) {
                 {state.showCertGuide && (
                   <div className="pw-cert-box">
                     <p className="pw-cert-title">Локальний HTTPS-сертифікат</p>
-                    <a className="pw-btn pw-btn-surface pw-btn-compact" href="/certs/rootCA.crt">
+                    <a
+                      className="pw-btn pw-btn-surface pw-btn-compact"
+                      href={resolveAppPath('/certs/rootCA.crt', import.meta.env.BASE_URL)}
+                    >
                       Завантажити rootCA.crt
                     </a>
                     {state.deviceProfile?.platform === 'ios' ? (

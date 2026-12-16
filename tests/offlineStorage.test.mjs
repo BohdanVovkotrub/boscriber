@@ -48,6 +48,22 @@ test('registers Service Worker and treats missing serviceWorker on HTTPS (iOS Sa
   });
   assert.equal(ready.status, 'ready');
 
+  let registrationOptions;
+  const pagesReady = await registerOfflineServiceWorker({
+    nav: {
+      serviceWorker: {
+        register: async (_scriptUrl, options) => {
+          registrationOptions = options;
+          return { active: {} };
+        },
+      },
+    },
+    isSecureContext: true,
+    scriptUrl: '/boscriber/sw.js',
+  });
+  assert.equal(pagesReady.status, 'ready');
+  assert.equal(registrationOptions.scope, '/boscriber/');
+
   const sslBlocked = await registerOfflineServiceWorker({
     nav: {
       serviceWorker: {
@@ -266,6 +282,21 @@ test('inspects transformers-cache to identify fully cached models and detects bl
   assert.equal(blocked.accessible, false);
   assert.deepEqual(blocked.cachedModelIds, []);
   assert.match(blocked.errorMessage, /Cache Storage/);
+});
+
+test('recognizes cached shell assets under a GitHub Pages project path', async () => {
+  const inspection = await inspectModelCache([], {
+    keys: async () => ['whisper-web-shell-pages'],
+    open: async () => ({
+      keys: async () => [
+        { url: 'https://bohdanvovkotrub.github.io/boscriber/config/app.config.json' },
+        { url: 'https://bohdanvovkotrub.github.io/boscriber/config/models.json' },
+        { url: 'https://bohdanvovkotrub.github.io/boscriber/vendor/vad/silero_vad_legacy.onnx' },
+        { url: 'https://bohdanvovkotrub.github.io/boscriber/vendor/vad/vad.worklet.bundle.min.js' },
+      ],
+    }),
+  });
+  assert.equal(inspection.shellAssetsReady, true);
 });
 
 test('hides download button and marks model available when cached on disk or loaded in RAM', () => {

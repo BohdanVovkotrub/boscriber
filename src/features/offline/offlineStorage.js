@@ -100,7 +100,7 @@ export function classifyServiceWorkerError(error) {
   };
 }
 
-/** Registers `/sw.js` and reports current offline-shell readiness cleanly. */
+/** Registers the Service Worker and reports current offline-shell readiness cleanly. */
 export async function registerOfflineServiceWorker({
   nav = globalThis.navigator,
   isSecureContext = typeof globalThis.isSecureContext === 'boolean' ? globalThis.isSecureContext : false,
@@ -130,8 +130,9 @@ export async function registerOfflineServiceWorker({
   }
 
   try {
+    const script = new URL(scriptUrl, globalThis.location?.href ?? 'https://localhost/');
     const registration = await nav.serviceWorker.register(scriptUrl, {
-      scope: '/',
+      scope: new URL('.', script).pathname,
       updateViaCache: 'none',
     });
     const isReady = Boolean(registration.active);
@@ -322,7 +323,9 @@ export async function inspectModelCache(
         }
       }
 
-      shellAssetsReady = REQUIRED_SHELL_OFFLINE_ASSETS.every((asset) => shellUrls.has(asset));
+      shellAssetsReady = REQUIRED_SHELL_OFFLINE_ASSETS.every((asset) =>
+        Array.from(shellUrls).some((url) => url.endsWith(asset)),
+      );
     } else if (typeof cacheStorage.has === 'function') {
       hasTransformersCache = await cacheStorage.has(TRANSFORMERS_CACHE_NAME);
     }

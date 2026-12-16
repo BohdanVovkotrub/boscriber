@@ -1,6 +1,9 @@
 const SW_BUILD_VERSION = '__SW_BUILD_VERSION__';
 const SHELL_CACHE_PREFIX = 'whisper-web-shell-';
-const MANIFEST_URL = '/offline-manifest.json';
+const APP_BASE_PATH = new URL(self.registration.scope).pathname;
+const MANIFEST_URL = new URL('offline-manifest.json', self.registration.scope).pathname;
+const INDEX_URL = new URL('index.html', self.registration.scope).pathname;
+const SERVICE_WORKER_URL = new URL(self.location.href).pathname;
 
 async function loadOfflineManifest() {
   const response = await fetch(MANIFEST_URL, { cache: 'no-store' });
@@ -76,12 +79,16 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   // Never intercept cross-origin requests (e.g. Hugging Face model weights cached by Transformers.js).
   if (url.origin !== self.location.origin) return;
-  if (url.pathname === '/sw.js' || url.pathname === MANIFEST_URL) return;
+  if (url.pathname === SERVICE_WORKER_URL || url.pathname === MANIFEST_URL) return;
   // Never intercept Range requests or OPFS-cached WebGPU model weights (Cache.put rejects HTTP 206).
-  if (request.headers.has('range') || url.pathname.startsWith('/wgpu-models/')) return;
+  if (
+    request.headers.has('range') ||
+    url.pathname.startsWith(`${APP_BASE_PATH}wgpu-models/`) ||
+    url.pathname.startsWith('/wgpu-models/')
+  ) return;
 
   const isNavigation = request.mode === 'navigate';
-  const isConfig = url.pathname.startsWith('/config/');
+  const isConfig = url.pathname.startsWith(`${APP_BASE_PATH}config/`);
 
   if (isNavigation || isConfig) {
     event.respondWith(
@@ -99,8 +106,8 @@ self.addEventListener('fetch', (event) => {
           if (cached) return cached;
           if (isNavigation) {
             const indexFallback =
-              (await matchCachedResource(cache, '/index.html', '/index.html')) ||
-              (await matchCachedResource(cache, '/', '/'));
+              (await matchCachedResource(cache, INDEX_URL, INDEX_URL)) ||
+              (await matchCachedResource(cache, APP_BASE_PATH, APP_BASE_PATH));
             if (indexFallback) return indexFallback;
           }
           return new Response(
