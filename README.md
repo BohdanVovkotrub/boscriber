@@ -1,59 +1,46 @@
 # BoScriber
 
-Адаптивний вебзастосунок для локального розпізнавання мовлення (Speech-to-Text) з аудіофайлів, відеофайлів і мікрофона безпосередньо у браузері — з підтримкою офлайн-кешування та мобільних пристроїв.
+BoScriber is a browser-based speech-to-text app for audio files, video files, and microphone recordings. Transcription runs on your device using Whisper models and [MWEX (Mobile Whisper EXecution)](https://github.com/BohdanVovkotrub/mwex), a WebGPU/WGSL inference engine.
 
-## Основні можливості
+## Features
 
-- **100% локальне розпізнавання у браузері:** аудіо й відео обробляються на пристрої користувача без передачі записів на сервер BoScriber (Whisper через ONNX Runtime WebGPU/WASM або власний рушій **MWEX (GPU)** для `Large-v3 Turbo` на iOS Safari / Android / ПК).
-- **Аудіо, відео та мікрофон:** потокове декодування довгих файлів без переповнення пам’яті (`mediabunny` + `Zero-WASM VAD` / `Silero VAD`), запис із мікрофона наживо, а також опційний системний режим **Apple Web Speech API** на пристроях Apple.
-- **Робота з текстом:** автоматичне визначення мови (`Авто` або вибір із каталогу), читабельні абзаци, таймкоди, перегляд та експорт у `TXT`, `SRT`, `VTT`, `MD`, локальна Історія (до 25 записів) і редагування результату.
-- **Офлайн-кеш:** кешування оболонки через Service Worker (`public/sw.js`) і збереження ваг моделей у `CacheStorage` / `OPFS`.
+- Transcribe audio and video files, or dictate from a microphone.
+- Choose automatic language detection or select a language.
+- Review, edit, and export transcripts as TXT, SRT, VTT, or Markdown.
+- Keep transcript history in your browser.
+- Cache the app and downloaded models for offline use, subject to browser storage limits.
 
-## Технологічний стек
+## Privacy and offline use
 
-- **Frontend:** React 19, TypeScript, Vite 8
-- **ML / Audio у браузері:** `@huggingface/transformers`, `onnxruntime-web`, `@ricky0123/vad-web`, `mediabunny`, власні WebGPU/WGSL-шейдери (**MWEX**)
-- **Локальний сервер (опційно для LAN HTTPS):** Node.js 22.12+, Express 5
+With local Whisper or MWEX inference, your recordings are processed in the browser and are not uploaded to BoScriber. An internet connection is required to download a model the first time. After the app and model are cached, they may work offline if the browser retains the required data.
 
-## Початок роботи
+The optional Apple system speech recognition service may send audio to Apple and is subject to Apple's terms. This is separate from local Whisper and MWEX inference.
 
-BoScriber обробляє файли у браузері. Під час першого запуску потрібне з'єднання з інтернетом, щоб завантажити вибрану модель; після кешування модель та оболонка можуть працювати офлайн, якщо браузер зберіг потрібні файли.
+## Run BoScriber
 
-### Запуск у Windows з вихідного коду
+BoScriber is currently run from its source repository; Node.js 22.12 or later is required.
 
-1. Встановіть [Node.js 22.12 або новішої версії](https://nodejs.org/).
-2. Завантажте ZIP цього репозиторію та розпакуйте його.
-3. У теці проєкту запустіть `install.bat`. Для запуску лише на цьому комп'ютері на запит про TLS-сертифікат можна відповісти `no`.
-4. Запустіть `npm run dev` у терміналі та відкрийте локальну адресу, яку покаже Vite.
-5. Виберіть аудіо- чи відеофайл, модель і мову. Для запису з мікрофона натисніть «Записати» та надайте браузеру дозвіл.
+### Windows
 
-На macOS або Linux можна встановити залежності командою `npm ci`, а потім запустити `npm run dev`.
+1. Download and extract this repository.
+2. Run `install.bat`. If you will use BoScriber only on this computer, decline the optional local TLS certificate setup.
+3. In the project folder, run `npm run dev` and open the local address shown in the terminal.
+4. Choose a file or select microphone recording, then choose a model and language.
 
-Якщо ви самостійно обираєте системне розпізнавання Apple, аудіо може передаватися сервісам Apple відповідно до їхніх умов. Інші локальні режими розпізнавання виконуються на пристрої.
+### macOS and Linux
 
-### Локальний запуск у Windows через HTTPS
+Install Node.js 22.12 or later, then run `npm ci` followed by `npm run dev`. Open the local address shown in the terminal.
 
-Щоб відкрити застосунок з іншого пристрою в локальній мережі, виконайте `install.bat`, погодьтеся на створення сертифікатів і дотримуйтеся підказок генератора. Потім запустіть `start.bat` і відкрийте одну з HTTPS-адрес, яку він покаже. Для телефона або планшета потрібно окремо довірити локальному сертифікату на цьому пристрої; інструкції є в застосунку в розділі налаштувань сертифіката. Не вмикайте публічну роздачу сертифіката для інтернет-хостингу.
+### Use from another device on your local network
 
-Зупинити сервер можна через `stop.bat`. Сертифікати та локальні налаштування не додаються до Git.
+On Windows, run `install.bat` and complete the optional local certificate setup, then run `start.bat`. Open the HTTPS address it displays on your phone or tablet and follow the in-app instructions to trust the local certificate. This setup is for your local network; do not expose the development server or its certificate publicly. Stop it with `stop.bat`.
 
-## Для розробників
+## Development
 
-Node.js `>= 22.12.0` потрібен також для збирання та тестування. Встановлення залежностей: `npm ci`. Режим розробки запускається через `npm run dev`; production-збірка — через `npm run build`, локальний HTTPS-сервер — `npm run serve`.
+Install dependencies with `npm ci`. Run `npm run build` to create a production build and `npm run test:unit` to run the Node.js unit tests. PowerShell tests require Pester and can be run with `Invoke-Pester -Path tests`.
 
-Параметри сервера задаються в `config/server.config.json`; локальні перевизначення зберігайте в `config/server.local.config.json`. Налаштування моделей для браузера розташовані в `public/config/`.
+## Security and licenses
 
-### Тести
-
-```bash
-npm run build
-npm run test:unit
-```
-
-Для PowerShell-тестів потрібен Pester: `Invoke-Pester -Path tests`.
-
-## Безпека та ліцензії
-
-- [Політика безпеки](SECURITY.md)
-- [Сторонні ліцензії](THIRD-PARTY-NOTICES.md)
-- [Рушій MWEX](https://github.com/BohdanVovkotrub/mwex)
+- [Security policy](SECURITY.md)
+- [Third-party notices](THIRD-PARTY-NOTICES.md)
+- [MWEX project](https://github.com/BohdanVovkotrub/mwex)
